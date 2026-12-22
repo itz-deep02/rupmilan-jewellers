@@ -24,10 +24,7 @@ import collections from "@/data/collections.json";
 import categories from "@/data/categories.json";
 import { getAllProducts } from "@/lib/products";
 import testimonials from "@/data/testimonials.json";
-import { getRates } from "@/lib/rate-source";
-
-// Rebuild this page every 5 minutes; the rate itself is re-read about once an hour.
-export const revalidate = 300;
+import { rates } from "@/lib/rates";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -49,8 +46,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function Home() {
-  const rates = await getRates();
+export default function Home() {
   const typedProducts = getAllProducts();
   const bestsellers = typedProducts.filter((p) => p.badge === "Bestseller");
   const trending = typedProducts.filter((p) => p.badge === "Trending");

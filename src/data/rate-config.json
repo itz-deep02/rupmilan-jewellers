@@ -1,88 +1,109 @@
 {
-  "_note": "Shop formula for Today's Rate. Change numbers here only. All rates are shown per 10 gm. Read by src/lib/rate-source.ts.",
+  "_note": "Shop formula for Today's Rate. Change numbers here only. All rates are shown per 10 gm. Read by scripts/update-rates.mjs.",
+  "_formula": "24K coin = Gold 999 WITH GST + 2000. 22K / 20K / 18K = (Gold 999 LOOSE, GST extra, + 500) x 92 / 84 / 77 percent. Gold rates rounded to the nearest 100. Silver = 3 kg GST-extra rate + 3000 per kg, divided by 100, always rounded UP to the next 50.",
+  "updateRules": {
+    "_note": "Checked every hour. First check of the day sets the opening rate. After that a gold rate on the website only moves when the freshly calculated rate is this far from the rate SHOWN on the website: up by riseAtLeast -> show the new rate; down by fallAtLeast -> lower the shown rate by fallStep only.",
+    "riseAtLeast": 500,
+    "fallAtLeast": 2000,
+    "fallStep": 1000
+  },
   "sources": {
-    "_note": "For each metal the first row that is showing on the reference site is used. Everything is turned into a WITH-GST rate first.",
-    "gold": [
+    "_note": "For each base the first row that is showing on the reference site is used. multiply turns a fallback row into the same kind of rate (x1.03 adds GST, /1.03 removes it).",
+    "goldWithGst": [
       {
-        "match": "GOLD 999.*WITH GST",
-        "addGstPercent": 0
+        "match": "GOLD 999.*WITH GST"
       },
       {
         "match": "GOLD 999.*LOOSE",
-        "addGstPercent": 3
+        "multiply": 1.03
       },
       {
         "match": "GOLD 999.*GST EXTRA",
-        "addGstPercent": 3
+        "multiply": 1.03
       }
     ],
-    "silver": [
+    "goldLoose": [
+      {
+        "match": "GOLD 999.*LOOSE"
+      },
+      {
+        "match": "GOLD 999.*GST EXTRA"
+      },
+      {
+        "match": "GOLD 999.*WITH GST",
+        "multiply": 0.970873786
+      }
+    ],
+    "silverPerKg": [
+      {
+        "match": "SILVER.*\\(3KG\\)"
+      },
+      {
+        "match": "SILVER.*\\(10KG\\)"
+      },
+      {
+        "match": "SILVER.*GST EXTRA"
+      },
       {
         "match": "SILVER.*WITH GST",
-        "addGstPercent": 0
-      },
-      {
-        "match": "SILVER.*\\(3KG\\)",
-        "addGstPercent": 3
-      },
-      {
-        "match": "SILVER.*\\(10KG\\)",
-        "addGstPercent": 3
-      },
-      {
-        "match": "SILVER.*GST EXTRA",
-        "addGstPercent": 3
+        "multiply": 0.970873786
       }
     ]
+  },
+  "anchors": {
+    "_note": "The two gold rates everything is built from. These are the rates the update rules hold steady.",
+    "coin": {
+      "source": "goldWithGst",
+      "addRupees": 2000,
+      "roundTo": 100
+    },
+    "jewellery": {
+      "source": "goldLoose",
+      "addRupees": 500,
+      "roundTo": 100
+    }
   },
   "items": [
     {
       "id": "gold24k",
       "label": "Gold 24K",
       "tag": "Coins only · incl. GST",
-      "metal": "gold",
+      "anchor": "coin",
       "percent": 100,
-      "addRupees": 1500
+      "roundTo": 100
     },
     {
       "id": "gold22k",
       "label": "Gold 22K",
       "tag": "excl. GST",
-      "basedOn": "gold24k",
-      "removeGstPercent": 3,
-      "percent": 92.5,
-      "addRupees": 0
+      "anchor": "jewellery",
+      "percent": 92,
+      "roundTo": 100
     },
     {
       "id": "gold20k",
       "label": "Gold 20K",
       "tag": "excl. GST",
-      "basedOn": "gold24k",
-      "removeGstPercent": 3,
-      "percent": 84.5,
-      "addRupees": 0
+      "anchor": "jewellery",
+      "percent": 84,
+      "roundTo": 100
     },
     {
       "id": "gold18k",
       "label": "Gold 18K",
       "tag": "excl. GST",
-      "basedOn": "gold24k",
-      "removeGstPercent": 3,
-      "percent": 77.5,
-      "addRupees": 0
+      "anchor": "jewellery",
+      "percent": 77,
+      "roundTo": 100
     },
     {
       "id": "silver",
       "label": "Silver",
       "tag": "excl. GST",
-      "metal": "silver",
-      "removeGstPercent": 3,
-      "sourceIsPerKg": true,
+      "source": "silverPerKg",
       "addRupeesPerKg": 3000,
-      "percent": 100,
-      "addRupees": 0,
+      "perKgToPer10g": true,
       "roundUpTo": 50
     }
-  ],
-  "_formula": "24K coin = with-GST gold + 1500. 22K/20K/18K = that coin rate divided by 1.03 (GST removed), then 92.5 / 84.5 / 77.5 percent. Silver = with-GST silver divided by 1.03, plus 3000 per kg, shown per 10 gm and always rounded UP to the next 50."
+  ]
 }

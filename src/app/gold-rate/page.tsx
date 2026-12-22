@@ -6,11 +6,8 @@ import Footer from "@/components/layout/Footer";
 import MobileBottomNav from "@/components/layout/MobileBottomNav";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import RateBoard from "@/components/rates/RateBoard";
-import { ASK_RATE_URL, RATE_PAGE_PATH } from "@/lib/rates";
-import { getRates } from "@/lib/rate-source";
+import { ASK_RATE_URL, RATE_PAGE_PATH, rates } from "@/lib/rates";
 
-// Rebuild this page every 5 minutes; the rate itself is re-read about once an hour.
-export const revalidate = 300;
 
 export const metadata: Metadata = {
   alternates: { canonical: RATE_PAGE_PATH },
@@ -19,9 +16,7 @@ export const metadata: Metadata = {
     "Today's gold rate (24K, 22K, 20K, 18K) and silver rate per 10 gm at Rupmilan Jewellers, Sarafa Bazar, Champa, Chhattisgarh. Updated through the day.",
 };
 
-export default async function GoldRatePage() {
-  const rates = await getRates();
-
+export default function GoldRatePage() {
   return (
     <>
       <Navbar />

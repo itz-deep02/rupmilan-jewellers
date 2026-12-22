@@ -1,3 +1,4 @@
+import ratesFile from "@/data/rates.json";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export interface RateItem {
@@ -14,6 +15,9 @@ export interface Rates {
   unit: string;
   items: RateItem[];
 }
+
+// Saved by scripts/update-rates.mjs, which runs every hour (see .github/workflows).
+export const rates = ratesFile as Rates;
 
 export const RATE_PAGE_PATH = "/gold-rate";
 
