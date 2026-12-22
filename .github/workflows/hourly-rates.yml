@@ -1,0 +1,40 @@
+name: Hourly gold and silver rate
+
+# Runs every hour from 10:00 AM to 8:00 PM India time (04:30 to 14:30 UTC).
+# Each run reads the reference rate once and applies the shop formula and
+# update rules. It only saves (and so only rebuilds the website) when the
+# rate shown to visitors actually changes.
+on:
+  schedule:
+    - cron: "30 4-14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hourly-rates
+  cancel-in-progress: false
+
+jobs:
+  update-rates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/update-rates.mjs
+      - name: Save the rate if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/rates.json
+          if git diff --cached --quiet; then
+            echo "No change to save."
+          else
+            git commit -m "Rate update"
+            git pull --rebase
+            git push
+          fi
