@@ -4,6 +4,7 @@ import Image from "next/image";
 const quickLinks = [
   { href: "/", label: "Home" },
   { href: "/catalogue", label: "Catalogue" },
+  { href: "/gold-rate", label: "Today's Gold Rate" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
 ];

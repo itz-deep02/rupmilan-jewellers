@@ -100,7 +100,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${playfair.variable} ${jost.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${cormorant.variable} ${playfair.variable} ${jost.variable}`}>
       <body className="font-sans antialiased min-h-screen bg-ivory">
         <script
           type="application/ld+json"

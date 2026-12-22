@@ -8,6 +8,7 @@ import AnimatedSearchBar from "@/components/ui/AnimatedSearchBar";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/catalogue", label: "Catalogue" },
+  { href: "/gold-rate", label: "Today's Rate" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];

@@ -103,6 +103,8 @@ export default function AnimatedSearchBar() {
     <div ref={containerRef} className="relative flex items-center" style={{ width: "clamp(7rem, 15vw, 13rem)" }}>
       <Search className="absolute left-3 w-4 h-4 text-brand-muted pointer-events-none z-10" />
       <input
+        // Chrome on iPhone adds its own attribute to inputs before the page loads.
+        suppressHydrationWarning
         ref={inputRef}
         type="text"
         value={query}

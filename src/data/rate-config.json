@@ -1,0 +1,88 @@
+{
+  "_note": "Shop formula for Today's Rate. Change numbers here only. All rates are shown per 10 gm. Read by src/lib/rate-source.ts.",
+  "sources": {
+    "_note": "For each metal the first row that is showing on the reference site is used. Everything is turned into a WITH-GST rate first.",
+    "gold": [
+      {
+        "match": "GOLD 999.*WITH GST",
+        "addGstPercent": 0
+      },
+      {
+        "match": "GOLD 999.*LOOSE",
+        "addGstPercent": 3
+      },
+      {
+        "match": "GOLD 999.*GST EXTRA",
+        "addGstPercent": 3
+      }
+    ],
+    "silver": [
+      {
+        "match": "SILVER.*WITH GST",
+        "addGstPercent": 0
+      },
+      {
+        "match": "SILVER.*\\(3KG\\)",
+        "addGstPercent": 3
+      },
+      {
+        "match": "SILVER.*\\(10KG\\)",
+        "addGstPercent": 3
+      },
+      {
+        "match": "SILVER.*GST EXTRA",
+        "addGstPercent": 3
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "gold24k",
+      "label": "Gold 24K",
+      "tag": "Coins only · incl. GST",
+      "metal": "gold",
+      "percent": 100,
+      "addRupees": 1500
+    },
+    {
+      "id": "gold22k",
+      "label": "Gold 22K",
+      "tag": "excl. GST",
+      "basedOn": "gold24k",
+      "removeGstPercent": 3,
+      "percent": 92.5,
+      "addRupees": 0
+    },
+    {
+      "id": "gold20k",
+      "label": "Gold 20K",
+      "tag": "excl. GST",
+      "basedOn": "gold24k",
+      "removeGstPercent": 3,
+      "percent": 84.5,
+      "addRupees": 0
+    },
+    {
+      "id": "gold18k",
+      "label": "Gold 18K",
+      "tag": "excl. GST",
+      "basedOn": "gold24k",
+      "removeGstPercent": 3,
+      "percent": 77.5,
+      "addRupees": 0
+    },
+    {
+      "id": "silver",
+      "label": "Silver",
+      "tag": "excl. GST",
+      "metal": "silver",
+      "removeGstPercent": 3,
+      "sourceIsPerKg": true,
+      "addRupeesPerKg": 3000,
+      "percent": 100,
+      "addRupees": 0,
+      "roundUpTo": 50
+    }
+  ],
+  "_formula": "24K coin = with-GST gold + 1500. 22K/20K/18K = that coin rate divided by 1.03 (GST removed), then 92.5 / 84.5 / 77.5 percent. Silver = with-GST silver divided by 1.03, plus 3000 per kg, shown per 10 gm and always rounded UP to the next 50."
+}

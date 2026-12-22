@@ -7,6 +7,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import WelcomeHero from "@/components/home/WelcomeHero";
 import HeroCarousel from "@/components/home/HeroCarousel";
 import StatsSection from "@/components/home/StatsSection";
+import RateStrip from "@/components/rates/RateStrip";
 import CollectionsSection from "@/components/home/CollectionsSection";
 import CategorySection from "@/components/home/CategorySection";
 import BestsellersSection from "@/components/home/BestsellersSection";
@@ -23,6 +24,10 @@ import collections from "@/data/collections.json";
 import categories from "@/data/categories.json";
 import { getAllProducts } from "@/lib/products";
 import testimonials from "@/data/testimonials.json";
+import { getRates } from "@/lib/rate-source";
+
+// Rebuild this page every 5 minutes; the rate itself is re-read about once an hour.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -44,7 +49,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
+export default async function Home() {
+  const rates = await getRates();
   const typedProducts = getAllProducts();
   const bestsellers = typedProducts.filter((p) => p.badge === "Bestseller");
   const trending = typedProducts.filter((p) => p.badge === "Trending");
@@ -59,6 +65,7 @@ export default function Home() {
 
       <main className="min-h-screen pb-20 md:pb-0">
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+          <RateStrip rates={rates} />
           <WelcomeHero />
           <HeroCarousel slides={heroSlides} />
           <StatsSection stats={stats} />
