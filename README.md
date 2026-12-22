@@ -92,6 +92,6 @@ All content is controlled via JSON files in `src/data/`. See **Rupmilan-Jeweller
 ## Contact
 
 - **Phone:** 9826540190 / 9926514690
-- **WhatsApp:** 9232000436
+- **WhatsApp:** 8982214690
 - **Email:** rupmilanjewellers@gmail.com
 - **Address:** Near Samleshwari Mandir, Sarafa Bazar, Champa, CG 495671

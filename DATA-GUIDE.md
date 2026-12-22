@@ -466,7 +466,7 @@ After editing any JSON file or adding images:
 The WhatsApp enquiry number is set in: `src/lib/whatsapp.ts`
 
 ```
-const WHATSAPP_PHONE = "919232000436";
+const WHATSAPP_PHONE = "918982214690";
 ```
 
 To change it, update this number (include country code, no `+` sign).
@@ -482,7 +482,7 @@ Phone numbers appear in:
 
 Current numbers:
 - Call: **9826540190** / **9926514690**
-- WhatsApp: **9232000436**
+- WhatsApp: **8982214690**
 
 ---
 

@@ -1,4 +1,4 @@
-const WHATSAPP_PHONE = "919232000436";
+const WHATSAPP_PHONE = "918982214690";
 const SITE_URL = "https://www.rupmilanjewellers.com";
 
 export function buildProductPageUrl(jewelleryType: string, slug: string, tagNumber: string): string {

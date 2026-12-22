@@ -5,7 +5,7 @@ const phones = [
   { number: "+919926514690", display: "+91 99265 14690" },
 ];
 
-const whatsappPhone = { number: "9232000436", display: "+91 92320 00436" };
+const whatsappPhone = { number: "8982214690", display: "+91 89822 14690" };
 
 function InfoRow({
   icon: Icon,
