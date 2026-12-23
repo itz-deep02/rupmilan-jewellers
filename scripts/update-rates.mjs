@@ -10,7 +10,8 @@
 //   - Calculated rate is at least `riseAtLeast` above the rate shown on the
 //     website: show the new calculated rate.
 //   - Calculated rate is at least `fallAtLeast` below the shown rate:
-//     lower the shown rate by `fallStep` only (never the full fall).
+//     lower the shown rate by `fallPercent` of that fall (never the full
+//     fall): 2000 down -> 1000 less, 3000 -> 1500, 4000 -> 2000.
 //   - Otherwise: keep the shown rate as it is.
 // The comparison is always with the rate shown on the website.
 // Silver is recalculated at every check.
@@ -132,8 +133,9 @@ export function decide(bases, config, state, today) {
       next.shown[name] = calculated;
       notes.push(`${name}: up ${calculated - shown}, ${shown} -> ${calculated}`);
     } else if (calculated <= shown - rules.fallAtLeast) {
-      next.shown[name] = shown - rules.fallStep;
-      notes.push(`${name}: down ${shown - calculated}, ${shown} -> ${shown - rules.fallStep}`);
+      const drop = roundTo(((shown - calculated) * rules.fallPercent) / 100, anchor.roundTo);
+      next.shown[name] = shown - drop;
+      notes.push(`${name}: down ${shown - calculated}, ${shown} -> ${shown - drop}`);
     } else {
       notes.push(`${name}: calculated ${calculated}, shown stays ${shown}`);
     }

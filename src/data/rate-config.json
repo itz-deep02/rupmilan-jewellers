@@ -1,11 +1,11 @@
 {
   "_note": "Shop formula for Today's Rate. Change numbers here only. All rates are shown per 10 gm. Read by scripts/update-rates.mjs.",
-  "_formula": "24K coin = Gold 999 WITH GST + 2000. 22K / 20K / 18K = (Gold 999 LOOSE, GST extra, + 500) x 92 / 84 / 77 percent. Gold rates rounded to the nearest 100. Silver = 3 kg GST-extra rate + 3000 per kg, divided by 100, always rounded UP to the next 50.",
+  "_formula": "24K coin = Gold 999 WITH GST + 2000. 22K / 20K / 18K = (Gold 999 LOOSE, GST extra, + 800) x 92 / 84 / 77 percent. Gold rates rounded to the nearest 100. Silver = 3 kg GST-extra rate + 3000 per kg, divided by 100, always rounded UP to the next 50.",
   "updateRules": {
-    "_note": "Checked every hour. First check of the day sets the opening rate. After that a gold rate on the website only moves when the freshly calculated rate is this far from the rate SHOWN on the website: up by riseAtLeast -> show the new rate; down by fallAtLeast -> lower the shown rate by fallStep only.",
+    "_note": "Checked every hour. First check of the day sets the opening rate. After that a gold rate on the website only moves when the freshly calculated rate is this far from the rate SHOWN on the website: up by riseAtLeast -> show the new rate; down by fallAtLeast -> lower the shown rate by fallPercent of that fall (2000 down -> 1000 less, 3000 -> 1500, 4000 -> 2000). A smaller fall changes nothing.",
     "riseAtLeast": 500,
     "fallAtLeast": 2000,
-    "fallStep": 1000
+    "fallPercent": 50
   },
   "sources": {
     "_note": "For each base the first row that is showing on the reference site is used. multiply turns a fallback row into the same kind of rate (x1.03 adds GST, /1.03 removes it).",
@@ -59,7 +59,7 @@
     },
     "jewellery": {
       "source": "goldLoose",
-      "addRupees": 500,
+      "addRupees": 800,
       "roundTo": 100
     }
   },
@@ -98,8 +98,8 @@
     },
     {
       "id": "silver",
-      "label": "Silver",
-      "tag": "excl. GST",
+      "label": "Silver Ornaments",
+      "tag": "Base rate only · excl. GST",
       "source": "silverPerKg",
       "addRupeesPerKg": 3000,
       "perKgToPer10g": true,

@@ -49,8 +49,9 @@ export default function RateBoard({ rates }: { rates: Rates }) {
           </ul>
 
           <p className="text-brand-muted text-[11px] sm:text-xs font-sans text-center leading-relaxed mt-5 max-w-2xl mx-auto">
-            Rates are indicative and change with the market. Making charges are extra, and GST is
-            extra where marked. Please confirm the final rate at the showroom before purchase.
+            The rates shown here are only a base for reference and change with the market. The
+            rate quoted at our shop counter is final. Making charges are extra, and GST is extra
+            where marked.
           </p>
         </>
       )}

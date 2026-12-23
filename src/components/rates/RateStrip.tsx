@@ -6,7 +6,7 @@ import { RATE_PAGE_PATH, formatRupees, type Rates } from "@/lib/rates";
 const STRIP_ITEMS: Record<string, string> = {
   gold24k: "24K",
   gold22k: "22K",
-  silver: "Silver",
+  silver: "Silver Ornaments",
 };
 
 // Slim one-line version for the homepage. The whole strip opens the rate page.
