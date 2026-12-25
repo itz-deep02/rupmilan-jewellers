@@ -76,6 +76,12 @@ const jewelryStoreSchema = {
   },
   telephone: "+919826540190",
   email: "rupmilanjewellers@gmail.com",
+  hasMap: "https://maps.app.goo.gl/WKomde96qZcqsgDJ8",
+  sameAs: [
+    "https://www.instagram.com/rupmilanjewellers/",
+    "https://www.facebook.com/people/Rupmilan-Jewellers/61580702806806/",
+    "https://in.pinterest.com/rupmilanjewellers/",
+  ],
   priceRange: "₹₹",
   currenciesAccepted: "INR",
   address: {

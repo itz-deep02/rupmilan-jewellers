@@ -28,9 +28,9 @@ import { rates } from "@/lib/rates";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  title: "Rupmilan Jewellers | Gold, Silver & Diamond Jewellery",
+  title: "Rupmilan Jewellers Champa | Gold & Silver Since 1988",
   description:
-    "Shop BIS Hallmarked gold, silver & diamond jewellery at Rupmilan Jewellers (Sharda Prasad Bitawan Sao), Sarafa Bazar, Champa. 38+ years of trust, 500+ designs, 100% purity guaranteed.",
+    "Sharda Prasad Bitawan Sao Rupmilan Jewellers, Sarafa Bazar, Champa. BIS Hallmarked gold, silver & diamond jewellery since 1988.",
   openGraph: {
     title: "Rupmilan Jewellers | Premium Hallmarked Jewellery",
     description: "Trusted since 1988. Explore bridal, daily wear, festive & heritage jewellery collections.",
@@ -46,6 +46,15 @@ export const metadata: Metadata = {
   },
 };
 
+// Tells Google which site name to show above our results (homepage only)
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Rupmilan Jewellers",
+  alternateName: ["Sharda Prasad Bitawan Sao Rupmilan Jewellers", "rupmilanjewellers.com"],
+  url: "https://www.rupmilanjewellers.com/",
+};
+
 export default function Home() {
   const typedProducts = getAllProducts();
   const bestsellers = typedProducts.filter((p) => p.badge === "Bestseller");
@@ -56,6 +65,10 @@ export default function Home() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
       <Navbar />
       <DecorativeOrbs />
 

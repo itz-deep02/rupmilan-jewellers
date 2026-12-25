@@ -11,9 +11,9 @@ import { ASK_RATE_URL, RATE_PAGE_PATH, rates } from "@/lib/rates";
 
 export const metadata: Metadata = {
   alternates: { canonical: RATE_PAGE_PATH },
-  title: "Today's Gold & Silver Rate in Champa | Rupmilan Jewellers",
+  title: "Gold & Silver Rate Today in Champa | Rupmilan Jewellers",
   description:
-    "Today's gold rate (24K, 22K, 20K, 18K) and silver rate per 10 gm at Rupmilan Jewellers, Sarafa Bazar, Champa, Chhattisgarh. Updated through the day.",
+    "Today's gold rate in Champa for 24K, 22K, 20K and 18K, and silver rate per 10 gm, from Rupmilan Jewellers, Sarafa Bazar.",
 };
 
 export default function GoldRatePage() {

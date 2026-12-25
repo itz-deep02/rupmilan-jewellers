@@ -11,9 +11,9 @@ import WhatsAppWidget from "@/components/WhatsAppWidget";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
-  title: "Contact Us | Rupmilan Jewellers",
+  title: "Rupmilan Jewellers Champa: Address, Phone & Timings",
   description:
-    "Visit Rupmilan Jewellers in Champa, Chhattisgarh. BIS Hallmarked jewellery. Open 7 days a week, 9 AM – 9 PM.",
+    "Visit us near Samleshwari Mandir, Sarafa Bazar, Champa. Call 98265 40190 or message on WhatsApp. Open daily, 9 AM to 9 PM.",
 };
 
 const badges = [

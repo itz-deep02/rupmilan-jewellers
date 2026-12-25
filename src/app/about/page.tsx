@@ -15,8 +15,8 @@ import OurPromise from "@/components/about/OurPromise";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
-  title: "About Us | Rupmilan Jewellers",
-  description: "Established in 1988, Rupmilan Jewellers is a trusted name in gold, silver, and diamond jewellery. Founded by Late Shri Sharda Prasad Bitawan Sao.",
+  title: "About Rupmilan Jewellers | Champa Jewellers Since 1988",
+  description: "Sharda Prasad Bitawan Sao Rupmilan Jewellers is a family jewellery shop in Sarafa Bazar, Champa, serving families since 1988.",
 };
 
 export default function AboutPage() {

@@ -36,16 +36,18 @@ export default function WelcomeHero() {
         </div>
 
         {/* Heading */}
-        <h1 className="luxury-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-brand-heading leading-tight mb-2 sm:mb-3 animate-fade-in-up" style={{ animationDelay: "100ms", animationFillMode: "both" }}>
-          Welcome to
+        <h1>
+          <span className="block luxury-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-brand-heading leading-tight mb-2 sm:mb-3 animate-fade-in-up" style={{ animationDelay: "100ms", animationFillMode: "both" }}>
+            Welcome to{" "}
+          </span>
+          <span className="block brand-name text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-brand-gold leading-tight mb-6 sm:mb-8 animate-fade-in-up" style={{ animationDelay: "200ms", animationFillMode: "both" }}>
+            Rupmilan Jewellers
+          </span>
         </h1>
-        <h2 className="brand-name text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-brand-gold leading-tight mb-6 sm:mb-8 animate-fade-in-up" style={{ animationDelay: "200ms", animationFillMode: "both" }}>
-          Rupmilan Jewellers
-        </h2>
 
         {/* Description */}
         <p className="text-brand-body text-sm sm:text-base md:text-lg font-sans max-w-xl mx-auto leading-relaxed mb-8 sm:mb-10 animate-fade-in-up" style={{ animationDelay: "300ms", animationFillMode: "both" }}>
-          Discover our curated collection of handcrafted gold &amp; silver jewellery. Each piece tells a story of tradition and artistry.
+          BIS Hallmarked gold, silver &amp; diamond jewellery in Sarafa Bazar, Champa, trusted by families since 1988.
         </p>
 
         {/* CTA Buttons */}
