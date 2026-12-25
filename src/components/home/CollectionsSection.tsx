@@ -38,11 +38,6 @@ export default function CollectionsSection({ collections }: CollectionsSectionPr
                   sizes="(max-width: 640px) 280px, 320px"
                   loading="lazy"
                 />
-                <div className="absolute bottom-3 left-3 right-3">
-                  <span className="text-[10px] font-sans font-medium text-brand-muted bg-white/80 backdrop-blur-sm px-2 py-0.5 rounded-full">
-                    {collection.productCount} Designs
-                  </span>
-                </div>
               </div>
 
               <div className="p-4">
