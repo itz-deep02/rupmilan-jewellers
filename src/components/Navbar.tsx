@@ -23,7 +23,7 @@ export default function Navbar() {
           {/* Logo / Brand */}
           <Link href="/" className="flex items-center gap-2 group flex-shrink-0">
             <div className="w-9 h-9 rounded-full overflow-hidden shadow-md group-hover:shadow-gold-400/40 transition-shadow duration-300 flex-shrink-0">
-              <Image src="/icon.png" alt="Rupmilan Jewellers Logo" width={72} height={72} className="w-full h-full object-cover" priority unoptimized />
+              <Image src="/icon.png" alt="Rupmilan Jewellers Logo" width={72} height={72} className="w-full h-full object-cover" priority />
             </div>
             <div className="flex flex-col">
               <span className="brand-name text-lg font-semibold text-brand-gold leading-tight">

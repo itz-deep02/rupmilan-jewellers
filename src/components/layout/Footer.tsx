@@ -18,7 +18,7 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2 mb-4">
               <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
-                <Image src="/icon.png" alt="Rupmilan Jewellers Logo" width={64} height={64} className="w-full h-full object-cover" unoptimized />
+                <Image src="/icon.png" alt="Rupmilan Jewellers Logo" width={64} height={64} className="w-full h-full object-cover" />
               </div>
               <span className="brand-name text-lg font-semibold text-brand-gold">
                 Rupmilan Jewellers
