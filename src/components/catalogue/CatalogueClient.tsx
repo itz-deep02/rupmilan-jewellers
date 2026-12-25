@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useCallback, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import type { ExtendedProduct } from "@/types";
+import type { ExtendedProduct, FilterState, SortOption } from "@/types";
 import { getFilteredProducts, getUniqueFilterValues } from "@/lib/products";
 import { useFilters } from "@/hooks/useFilters";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
@@ -11,7 +11,6 @@ import FilterSidebar from "./FilterSidebar";
 import FilterBottomSheet from "./FilterBottomSheet";
 import FilterChips from "./FilterChips";
 import SortDropdown from "./SortDropdown";
-import ProductGridSkeleton from "./ProductGridSkeleton";
 import EmptyState from "./EmptyState";
 
 const ITEMS_PER_PAGE = 12;
@@ -22,10 +21,56 @@ interface CatalogueClientProps {
   categorySlug?: string;
 }
 
-function CatalogueContent({ initialProducts, categoryName, categorySlug }: CatalogueClientProps) {
-  const { filters, sort, setFilter, setSort, clearFilters, activeFilterCount } = useFilters();
+interface CatalogueBodyProps extends CatalogueClientProps {
+  filters: FilterState;
+  sort: SortOption;
+  setFilter: (key: keyof FilterState, value: string | undefined) => void;
+  setSort: (value: SortOption) => void;
+  clearFilters: () => void;
+  activeFilterCount: number;
+  originalQuery: string | null;
+}
+
+const NO_FILTERS: FilterState = {};
+const noop = () => {};
+
+// Reads the URL filters. useSearchParams cannot run while the page is built,
+// so this part only renders in the browser.
+function CatalogueContent(props: CatalogueClientProps) {
+  const filterState = useFilters();
   const searchParams = useSearchParams();
   const originalQuery = searchParams.get("oq") || null;
+  return <CatalogueBody {...props} {...filterState} originalQuery={originalQuery} />;
+}
+
+// What the built HTML contains (and what search engines read): the same
+// catalogue with no filters applied, so the product grid is in the page source.
+function CatalogueStatic(props: CatalogueClientProps) {
+  return (
+    <CatalogueBody
+      {...props}
+      filters={NO_FILTERS}
+      sort="popular"
+      setFilter={noop}
+      setSort={noop}
+      clearFilters={noop}
+      activeFilterCount={0}
+      originalQuery={null}
+    />
+  );
+}
+
+function CatalogueBody({
+  initialProducts,
+  categorySlug,
+  filters,
+  sort,
+  setFilter,
+  setSort,
+  clearFilters,
+  activeFilterCount,
+  originalQuery,
+}: CatalogueBodyProps) {
   const [displayedCount, setDisplayedCount] = useState(ITEMS_PER_PAGE);
 
   const filteredProducts = useMemo(
@@ -141,7 +186,7 @@ function CatalogueContent({ initialProducts, categoryName, categorySlug }: Catal
 
 export default function CatalogueClient(props: CatalogueClientProps) {
   return (
-    <Suspense fallback={<ProductGridSkeleton />}>
+    <Suspense fallback={<CatalogueStatic {...props} />}>
       <CatalogueContent {...props} />
     </Suspense>
   );
