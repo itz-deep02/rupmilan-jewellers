@@ -8,8 +8,13 @@ import type { ExtendedProduct, FilterState, SortOption } from "@/types";
 // photo has been uploaded; extra carousel photos are trimmed the same way.
 const existingImages = new Set(imageManifest as string[]);
 
+// 23K and 24K jewellery is not shown on the site (shop decision, 25-Dec-2026).
+// The products stay in products.json; remove a carat from this list to show them again.
+const HIDDEN_CARATS = new Set(["23K", "24K"]);
+
 const products = (productsData as ExtendedProduct[])
   .filter(p => existingImages.has(p.image))
+  .filter(p => !p.carat || !HIDDEN_CARATS.has(p.carat))
   .map(p => ({
     ...p,
     images: (p.images || [p.image]).filter(img => existingImages.has(img)),
@@ -123,10 +128,10 @@ export function getFilteredProducts(allProducts: ExtendedProduct[], filters: Fil
 
 export function getUniqueFilterValues(allProducts: ExtendedProduct[]) {
   const metalTypes = [...new Set(allProducts.map(p => p.metalType))];
-  // Standard carat options — always show these, plus any from data
-  const standardCarats = ["18K", "20K", "22K", "23K", "24K"];
+  // Carat options, in this order, for carats that have products
+  const standardCarats = ["18K", "20K", "22K"];
   const dataCarats = [...new Set(allProducts.filter(p => p.carat).map(p => p.carat!))];
-  const carats = standardCarats.filter(c => (dataCarats as string[]).includes(c) || c === "23K");
+  const carats = standardCarats.filter(c => (dataCarats as string[]).includes(c));
   const occasions = [...new Set(allProducts.flatMap(p => p.occasion || []))];
   const jewelleryTypes = [...new Set(allProducts.map(p => p.jewelleryType))];
   const categories = [...new Set(allProducts.map(p => p.category))];
