@@ -10,6 +10,7 @@ import CatalogueProductCard from "./CatalogueProductCard";
 import FilterSidebar from "./FilterSidebar";
 import FilterBottomSheet from "./FilterBottomSheet";
 import FilterChips from "./FilterChips";
+import CategoryStrip from "./CategoryStrip";
 import SortDropdown from "./SortDropdown";
 import EmptyState from "./EmptyState";
 
@@ -133,6 +134,15 @@ function CatalogueBody({
               )}
             </p>
           </div>
+        )}
+
+        {/* One-tap categories */}
+        {!categorySlug && !filters.q && (
+          <CategoryStrip
+            products={initialProducts}
+            active={filters.jewelleryType}
+            onSelect={(type) => handleFilterChange("jewelleryType", type)}
+          />
         )}
 
         {/* Toolbar */}
