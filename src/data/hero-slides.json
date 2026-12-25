@@ -12,7 +12,7 @@
     "title": "Exquisite Necklaces",
     "subtitle": "Handcrafted gold necklaces that speak the language of elegance and tradition",
     "ctaText": "Shop Necklaces",
-    "ctaLink": "/catalogue?type=necklace",
+    "ctaLink": "/catalogue/necklaces",
     "image": "/images/exquisite-necklaces.jpg"
   },
   {

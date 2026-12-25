@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import categories from "@/data/categories.json";
 import collections from "@/data/collections.json";
+import CatalogueListing from "@/components/catalogue/CatalogueListing";
+import { getCategoryCopy, getCategoryLinks } from "@/lib/catalogue";
 
 // Allow routes not returned by generateStaticParams to be rendered on demand
 export const dynamicParams = true;
@@ -19,14 +22,36 @@ export async function generateStaticParams() {
   return allSlugs.map((slug) => ({ category: slug }));
 }
 
-export default async function CategoryRedirect({ params }: CategoryPageProps) {
+export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { category } = await params;
+  const link = getCategoryLinks().find((c) => c.slug === category);
+  if (!link) return {};
+  const copy = getCategoryCopy(link);
+  return {
+    alternates: { canonical: `/catalogue/${link.slug}` },
+    title: copy.title,
+    description: copy.description,
+    openGraph: { title: copy.title, description: copy.description, url: `/catalogue/${link.slug}` },
+  };
+}
+
+export default async function CategoryPage({ params }: CategoryPageProps) {
+  const { category } = await params;
+
+  // A category that has products gets its own real page
+  const links = getCategoryLinks();
+  const link = links.find((c) => c.slug === category);
+  if (link) return <CatalogueListing category={link} page={1} />;
+
+  // "bangle" -> "/catalogue/bangles"
+  const byType = links.find((c) => c.jewelleryType === category);
+  if (byType) redirect(`/catalogue/${byType.slug}`);
 
   // Collection slug → ?collection=
   const col = collections.find((c) => c.slug === category);
   if (col) redirect(`/catalogue?collection=${category}`);
 
-  // Category slug → ?type= (uses explicit jewelleryType mapping)
+  // Category without products yet → ?type= (shows the empty state)
   const cat = categories.find((c) => c.slug === category);
   if (cat) redirect(`/catalogue?type=${cat.jewelleryType}`);
 

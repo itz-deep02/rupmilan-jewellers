@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useMemo, useCallback, Suspense } from "react";
+import { useState, useMemo, useCallback, Suspense, type MouseEvent } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { ExtendedProduct, FilterState, SortOption } from "@/types";
 import { getFilteredProducts, getUniqueFilterValues } from "@/lib/products";
 import { useFilters } from "@/hooks/useFilters";
-import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
+import { PER_PAGE, type CategoryLink } from "@/lib/catalogue";
 import CatalogueProductCard from "./CatalogueProductCard";
 import FilterSidebar from "./FilterSidebar";
 import FilterBottomSheet from "./FilterBottomSheet";
@@ -14,12 +15,17 @@ import CategoryStrip from "./CategoryStrip";
 import SortDropdown from "./SortDropdown";
 import EmptyState from "./EmptyState";
 
-const ITEMS_PER_PAGE = 12;
-
 interface CatalogueClientProps {
   initialProducts: ExtendedProduct[];
-  categoryName?: string;
   categorySlug?: string;
+  /** jewelleryType of the category page we are on, if any */
+  categoryType?: string;
+  categoryLinks?: CategoryLink[];
+  totalCount?: number;
+  /** address of page 1 of this list, e.g. /catalogue/bangles */
+  basePath?: string;
+  /** 1-based page of the list this address stands for */
+  page?: number;
 }
 
 interface CatalogueBodyProps extends CatalogueClientProps {
@@ -64,6 +70,11 @@ function CatalogueStatic(props: CatalogueClientProps) {
 function CatalogueBody({
   initialProducts,
   categorySlug,
+  categoryType,
+  categoryLinks = [],
+  totalCount = initialProducts.length,
+  basePath = "/catalogue",
+  page = 1,
   filters,
   sort,
   setFilter,
@@ -72,41 +83,47 @@ function CatalogueBody({
   activeFilterCount,
   originalQuery,
 }: CatalogueBodyProps) {
-  const [displayedCount, setDisplayedCount] = useState(ITEMS_PER_PAGE);
+  const [displayedCount, setDisplayedCount] = useState(PER_PAGE);
 
   const filteredProducts = useMemo(
     () => getFilteredProducts(initialProducts, filters, sort),
     [initialProducts, filters, sort]
   );
 
+  // Page 2, 3 ... only mean something for the plain list. Once a filter or a
+  // different sort order is chosen we always start from the first product.
+  const plainList = activeFilterCount === 0 && sort === "popular";
+  const start = plainList ? (page - 1) * PER_PAGE : 0;
+  const end = Math.min(start + displayedCount, filteredProducts.length);
+
   const displayedProducts = useMemo(
-    () => filteredProducts.slice(0, displayedCount),
-    [filteredProducts, displayedCount]
+    () => filteredProducts.slice(start, end),
+    [filteredProducts, start, end]
   );
 
-  const hasMore = displayedCount < filteredProducts.length;
+  const hasMore = end < filteredProducts.length;
+  const nextPageHref = `${basePath}/page/${Math.floor(end / PER_PAGE) + 1}`;
 
-  const loadMore = useCallback(() => {
-    setDisplayedCount((prev) => prev + ITEMS_PER_PAGE);
+  const loadMore = useCallback((e?: MouseEvent) => {
+    e?.preventDefault();
+    setDisplayedCount((prev) => prev + PER_PAGE);
   }, []);
-
-  const sentinelRef = useInfiniteScroll({ onLoadMore: loadMore, hasMore });
 
   const filterOptions = useMemo(() => getUniqueFilterValues(initialProducts), [initialProducts]);
 
   const handleFilterRemove = useCallback((key: keyof typeof filters) => {
     setFilter(key, undefined);
-    setDisplayedCount(ITEMS_PER_PAGE);
+    setDisplayedCount(PER_PAGE);
   }, [setFilter]);
 
   const handleFilterChange = useCallback((key: keyof typeof filters, value: string | undefined) => {
     setFilter(key, value);
-    setDisplayedCount(ITEMS_PER_PAGE);
+    setDisplayedCount(PER_PAGE);
   }, [setFilter]);
 
   const handleClear = useCallback(() => {
     clearFilters();
-    setDisplayedCount(ITEMS_PER_PAGE);
+    setDisplayedCount(PER_PAGE);
   }, [clearFilters]);
 
   return (
@@ -137,12 +154,21 @@ function CatalogueBody({
         )}
 
         {/* One-tap categories */}
-        {!categorySlug && !filters.q && (
+        {!filters.q && (
           <CategoryStrip
-            products={initialProducts}
-            active={filters.jewelleryType}
-            onSelect={(type) => handleFilterChange("jewelleryType", type)}
+            links={categoryLinks}
+            totalCount={totalCount}
+            activeType={categoryType || filters.jewelleryType}
           />
+        )}
+
+        {plainList && page > 1 && (
+          <p className="mb-4 text-sm font-sans text-brand-muted">
+            Page {page} &middot;{" "}
+            <Link href={basePath} className="text-brand-gold underline underline-offset-2">
+              See from the first design
+            </Link>
+          </p>
         )}
 
         {/* Toolbar */}
@@ -175,16 +201,22 @@ function CatalogueBody({
               ))}
             </div>
 
-            {/* Infinite scroll sentinel */}
-            {hasMore && (
-              <div ref={sentinelRef} className="flex justify-center py-8">
-                <div className="flex gap-1">
-                  {[0, 1, 2].map(i => (
-                    <div key={i} className="w-2 h-2 rounded-full bg-brand-gold/40 animate-pulse" style={{ animationDelay: `${i * 150}ms` }} />
-                  ))}
-                </div>
-              </div>
-            )}
+            {/* Load more: a real link for search engines, loads in place for shoppers */}
+            <div className="flex flex-col items-center gap-3 py-8">
+              <p className="text-xs font-sans text-brand-muted">
+                Showing {end - start} of {filteredProducts.length - start} designs
+              </p>
+              {hasMore &&
+                (plainList ? (
+                  <a href={nextPageHref} onClick={loadMore} className="inline-flex items-center justify-center px-7 py-3 rounded-full border border-brand-gold text-brand-gold font-sans text-sm font-medium hover:bg-brand-gold hover:text-white transition-colors">
+                    Load more designs
+                  </a>
+                ) : (
+                  <button type="button" onClick={loadMore} className="inline-flex items-center justify-center px-7 py-3 rounded-full border border-brand-gold text-brand-gold font-sans text-sm font-medium hover:bg-brand-gold hover:text-white transition-colors">
+                    Load more designs
+                  </button>
+                ))}
+            </div>
           </>
         ) : (
           <EmptyState onClear={handleClear} />

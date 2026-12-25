@@ -4,9 +4,10 @@ interface SectionHeaderProps {
   accentWord?: string;
   subtitle?: string;
   viewAllHref?: string;
+  as?: "h1" | "h2";
 }
 
-export default function SectionHeader({ eyebrow, title, accentWord, subtitle, viewAllHref }: SectionHeaderProps) {
+export default function SectionHeader({ eyebrow, title, accentWord, subtitle, viewAllHref, as: Heading = "h2" }: SectionHeaderProps) {
   return (
     <div className="text-center mb-8 sm:mb-10">
       {eyebrow && (
@@ -15,10 +16,10 @@ export default function SectionHeader({ eyebrow, title, accentWord, subtitle, vi
         </p>
       )}
 
-      <h2 className="luxury-heading text-3xl sm:text-4xl lg:text-5xl font-normal text-brand-heading mb-3 leading-tight">
+      <Heading className="luxury-heading text-3xl sm:text-4xl lg:text-5xl font-normal text-brand-heading mb-3 leading-tight">
         {title}{" "}
         {accentWord && <span className="text-brand-gold">{accentWord}</span>}
-      </h2>
+      </Heading>
 
       {subtitle && (
         <p className="text-brand-body text-sm sm:text-base font-sans max-w-lg mx-auto leading-relaxed">
