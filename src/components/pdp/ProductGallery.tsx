@@ -34,15 +34,9 @@ export default function ProductGallery({ images, name }: ProductGalleryProps) {
         >
           {showActiveImage ? (
             <>
-              {/* Actual main image (mobile) */}
-              <Image
+              <ImageMagnifier
                 src={activeSrc}
                 alt={`${name} - Image ${activeIndex + 1}`}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover md:hidden"
-                quality={85}
-                priority
                 onError={() => markErrored(activeIndex)}
               />
 
@@ -51,14 +45,6 @@ export default function ProductGallery({ images, name }: ProductGalleryProps) {
                 <div className="bg-black/50 backdrop-blur-sm rounded-full p-3">
                   <ZoomIn className="w-6 h-6 text-white" />
                 </div>
-              </div>
-
-              {/* Desktop magnifier (hidden on mobile) */}
-              <div className="hidden md:block absolute inset-0">
-                <ImageMagnifier
-                  src={activeSrc}
-                  alt={`${name} - Image ${activeIndex + 1}`}
-                />
               </div>
             </>
           ) : (

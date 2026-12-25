@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, Gem } from "lucide-react";
 
@@ -112,10 +113,15 @@ export default function ImageLightbox({
             onTouchEnd={handleTouchEnd}
           >
             {images[currentIndex] ? (
-              <img
+              <Image
                 src={images[currentIndex]}
                 alt={`${name} - Image ${currentIndex + 1}`}
-                className="max-w-full max-h-full object-contain rounded-2xl"
+                width={1200}
+                height={1600}
+                sizes="(max-width: 768px) 100vw, 768px"
+                quality={85}
+                loading="eager"
+                className="w-auto h-auto max-w-full max-h-full object-contain rounded-2xl"
               />
             ) : (
               <div className="w-full h-full bg-ivory-100/10 rounded-2xl flex items-center justify-center">

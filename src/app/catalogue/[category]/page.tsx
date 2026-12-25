@@ -31,7 +31,13 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     alternates: { canonical: `/catalogue/${link.slug}` },
     title: copy.title,
     description: copy.description,
-    openGraph: { title: copy.title, description: copy.description, url: `/catalogue/${link.slug}` },
+    openGraph: {
+      title: copy.title,
+      description: copy.description,
+      url: `/catalogue/${link.slug}`,
+      // Photo shown when the link is shared on WhatsApp, Facebook etc.
+      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Gold necklaces and bangles at Rupmilan Jewellers" }],
+    },
   };
 }
 

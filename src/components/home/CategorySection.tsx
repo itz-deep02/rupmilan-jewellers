@@ -20,7 +20,7 @@ export default function CategorySection({ categories }: CategorySectionProps) {
           subtitle="Shop by Categories"
         />
 
-        <HorizontalScroll>
+        <HorizontalScroll className="[justify-content:safe_center]">
           {categories.map((category) => (
             <CategoryCard key={category.id} category={category} />
           ))}

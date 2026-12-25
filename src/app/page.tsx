@@ -23,6 +23,7 @@ import stats from "@/data/stats.json";
 import collections from "@/data/collections.json";
 import categories from "@/data/categories.json";
 import { getAllProducts } from "@/lib/products";
+import { getCategoryLinks } from "@/lib/catalogue";
 import testimonials from "@/data/testimonials.json";
 import { rates } from "@/lib/rates";
 
@@ -63,6 +64,11 @@ export default function Home() {
   const goldProducts = typedProducts.filter((p) => p.metalType === "gold");
   const silverProducts = typedProducts.filter((p) => p.metalType === "silver");
 
+  // Only show categories that have products, so no card opens an empty page
+  const filledSlugs = new Set(getCategoryLinks().map((c) => c.slug));
+  const filledCategories = categories.filter((c) => filledSlugs.has(c.slug));
+  const filledCollections = collections.filter((c) => typedProducts.some((p) => p.collection === c.slug));
+
   return (
     <>
       <script
@@ -78,8 +84,8 @@ export default function Home() {
           <WelcomeHero />
           <HeroCarousel slides={heroSlides} />
           <StatsSection stats={stats} />
-          <CollectionsSection collections={collections} />
-          <CategorySection categories={categories} />
+          <CollectionsSection collections={filledCollections} />
+          <CategorySection categories={filledCategories} />
           {bestsellers.length > 0 && <BestsellersSection products={bestsellers} />}
           {trending.length > 0 && <TrendingSection products={trending} />}
           {newLaunches.length > 0 && <NewLaunchesSection products={newLaunches} />}

@@ -1,54 +1,60 @@
 "use client";
 
 import { useState, useRef } from "react";
+import Image from "next/image";
 
 interface ImageMagnifierProps {
   src: string;
   alt: string;
   zoomLevel?: number;
+  onError?: () => void;
 }
 
-export default function ImageMagnifier({ src, alt, zoomLevel = 1.5 }: ImageMagnifierProps) {
+/**
+ * Main product photo. Phones and laptops share one light image, sized so it
+ * stays sharp when a mouse hovers and the same image is scaled up.
+ */
+export default function ImageMagnifier({ src, alt, zoomLevel = 1.5, onError }: ImageMagnifierProps) {
   const [showMagnifier, setShowMagnifier] = useState(false);
-  const [magnifierPos, setMagnifierPos] = useState({ x: 0, y: 0 });
+  const [magnifierPos, setMagnifierPos] = useState({ x: 50, y: 50 });
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const trackPointer = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setMagnifierPos({ x, y });
+    setMagnifierPos({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+    });
+    setShowMagnifier(true);
   };
 
   return (
     <div
       ref={containerRef}
-      className="absolute inset-0 cursor-crosshair"
-      onMouseEnter={() => setShowMagnifier(true)}
-      onMouseLeave={() => setShowMagnifier(false)}
-      onMouseMove={handleMouseMove}
+      className="absolute inset-0 md:cursor-crosshair overflow-hidden"
+      onPointerMove={trackPointer}
+      onPointerLeave={() => setShowMagnifier(false)}
     >
-      {/* Base image */}
-      {src && (
-        <img
-          src={src}
-          alt={alt}
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-      )}
-      {/* Magnifier zoom overlay on hover */}
-      {showMagnifier && src && (
-        <div
-          className="absolute inset-0 transition-opacity duration-150"
-          style={{
-            backgroundImage: `url(${src})`,
-            backgroundSize: `${zoomLevel * 100}%`,
-            backgroundPosition: `${magnifierPos.x}% ${magnifierPos.y}%`,
-            backgroundRepeat: "no-repeat",
-          }}
-        />
-      )}
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes="(max-width: 1024px) 100vw, 800px"
+        className="object-cover"
+        quality={85}
+        priority
+        onError={onError}
+        style={
+          showMagnifier
+            ? {
+                transform: `scale(${zoomLevel})`,
+                transformOrigin: `${magnifierPos.x}% ${magnifierPos.y}%`,
+              }
+            : undefined
+        }
+      />
     </div>
   );
 }
