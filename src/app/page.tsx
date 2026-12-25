@@ -65,8 +65,11 @@ export default function Home() {
   const silverProducts = typedProducts.filter((p) => p.metalType === "silver");
 
   // Only show categories that have products, so no card opens an empty page
-  const filledSlugs = new Set(getCategoryLinks().map((c) => c.slug));
-  const filledCategories = categories.filter((c) => filledSlugs.has(c.slug));
+  // The count under each name is the real number of products on the site
+  const liveCounts = new Map(getCategoryLinks().map((c) => [c.slug, c.count]));
+  const filledCategories = categories
+    .filter((c) => liveCounts.has(c.slug))
+    .map((c) => ({ ...c, productCount: liveCounts.get(c.slug)! }));
   const filledCollections = collections.filter((c) => typedProducts.some((p) => p.collection === c.slug));
 
   return (

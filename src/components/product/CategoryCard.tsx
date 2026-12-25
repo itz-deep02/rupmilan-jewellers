@@ -41,7 +41,7 @@ export default function CategoryCard({ category }: CategoryCardProps) {
           {category.name}
         </h3>
         <p className="text-[10px] font-sans text-brand-muted mt-0.5">
-          {category.productCount}+ Designs
+          {category.productCount} {category.productCount === 1 ? "Design" : "Designs"}
         </p>
       </div>
     </a>
