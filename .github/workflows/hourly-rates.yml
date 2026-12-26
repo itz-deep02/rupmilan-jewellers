@@ -6,7 +6,7 @@ name: Hourly gold and silver rate
 # rate shown to visitors actually changes.
 on:
   schedule:
-    - cron: "30 4-14 * * *"
+       - cron: "15 4-15 * * *"
   workflow_dispatch:
 
 permissions:
