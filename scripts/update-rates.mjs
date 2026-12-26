@@ -1,23 +1,14 @@
 // Hourly rate check. Reads the reference bullion rate ONCE, applies the shop
-// formula and the shop's update rules (src/data/rate-config.json) and saves
-// the result in src/data/rates.json, which the website shows.
+// formula (src/data/rate-config.json) and saves the result in
+// src/data/rates.json, which the website shows.
 //
 //   node scripts/update-rates.mjs            real run
 //   node scripts/update-rates.mjs --dry-run  show the result, save nothing
 //
-// Update rules for the two gold anchors (24K coin rate; jewellery base rate):
-//   - First check of the day: show the freshly calculated rate (opening rate).
-//   - Calculated rate is at least `riseAtLeast` above the rate shown on the
-//     website: show the new calculated rate.
-//   - Calculated rate is at least `fallAtLeast` below the shown rate:
-//     lower the shown rate by `fallPercent` of that fall (never the full
-//     fall): 2000 down -> 1000 less, 3000 -> 1500, 4000 -> 2000.
-//   - Otherwise: keep the shown rate as it is.
-// The comparison is always with the rate shown on the website.
-// Silver is recalculated at every check.
+// Every check shows the freshly calculated rate, whether it went up or down.
 //
 // If the source cannot be reached or shows no rate, the website says
-// "not available"; the day's shown rates are remembered for the next check.
+// "not available" until the next check that gets a rate.
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -109,46 +100,26 @@ export function sourceBases(rows, config) {
   return bases;
 }
 
-// Decides what the website shows. `state` is what was remembered from the
-// last check ({ day, opening, shown }); returns the items and the new state.
-export function decide(bases, config, state, today) {
-  const rules = config.updateRules;
-  const sameDay = state?.day === today;
-  const next = { day: today, opening: sameDay ? { ...state.opening } : {}, shown: sameDay ? { ...state.shown } : {} };
+// Works out what the website shows from the source rates.
+export function decide(bases, config) {
+  const anchors = {};
   const notes = [];
-
   for (const [name, anchor] of Object.entries(config.anchors)) {
     if (name.startsWith("_")) continue;
     if (bases[anchor.source] === undefined) {
       notes.push(`${name}: no rate from source`);
       continue;
     }
-    const calculated = roundTo(bases[anchor.source] + anchor.addRupees, anchor.roundTo);
-    const shown = next.shown[name];
-    if (shown === undefined) {
-      next.opening[name] = calculated;
-      next.shown[name] = calculated;
-      notes.push(`${name}: opening rate ${calculated}`);
-    } else if (calculated >= shown + rules.riseAtLeast) {
-      next.shown[name] = calculated;
-      notes.push(`${name}: up ${calculated - shown}, ${shown} -> ${calculated}`);
-    } else if (calculated <= shown - rules.fallAtLeast) {
-      const drop = roundTo(((shown - calculated) * rules.fallPercent) / 100, anchor.roundTo);
-      next.shown[name] = shown - drop;
-      notes.push(`${name}: down ${shown - calculated}, ${shown} -> ${shown - drop}`);
-    } else {
-      notes.push(`${name}: calculated ${calculated}, shown stays ${shown}`);
-    }
+    anchors[name] = roundTo(bases[anchor.source] + anchor.addRupees, anchor.roundTo);
+    notes.push(`${name}: ${anchors[name]}`);
   }
 
   const items = [];
   for (const rule of config.items) {
     let rate;
     if (rule.anchor) {
-      // Only show a gold rate while its source is showing.
-      const anchor = config.anchors[rule.anchor];
-      if (bases[anchor.source] === undefined || next.shown[rule.anchor] === undefined) continue;
-      rate = roundTo((next.shown[rule.anchor] * rule.percent) / 100, rule.roundTo);
+      if (anchors[rule.anchor] === undefined) continue;
+      rate = roundTo((anchors[rule.anchor] * rule.percent) / 100, rule.roundTo);
     } else {
       if (bases[rule.source] === undefined) continue;
       let value = bases[rule.source] + (rule.addRupeesPerKg ?? 0);
@@ -157,7 +128,7 @@ export function decide(bases, config, state, today) {
     }
     items.push({ id: rule.id, label: rule.label, tag: rule.tag, rate });
   }
-  return { items, state: next, note: notes.join(" | ") };
+  return { items, note: notes.join(" | ") };
 }
 
 function istNow() {
@@ -179,26 +150,21 @@ async function main() {
   const now = istNow();
 
   const bases = sourceBases(await readWithRetries(), config);
-  const { items, state, note } = decide(bases, config, previous?.state, now.date);
+  const { items, note } = decide(bases, config);
   console.log(note);
   console.table(items.map((x) => ({ Rate: x.label, "Rs / 10 gm": x.rate.toLocaleString("en-IN") })));
 
-  // Only touch the file (and so the website) when what visitors see changes.
-  const sameAsBefore =
-    previous &&
-    previous.available === items.length > 0 &&
-    JSON.stringify(previous.items) === JSON.stringify(items) &&
-    JSON.stringify(previous.state) === JSON.stringify(state);
-  if (sameAsBefore) return console.log("Nothing changed. Website stays as it is.");
+  // No rate now and none before: nothing new to say.
+  if (!items.length && previous && !previous.available) {
+    return console.log("Still no rate from the source. Website stays as it is.");
+  }
 
-  const shownChanged = !previous || JSON.stringify(previous.items) !== JSON.stringify(items);
   const out = {
     available: items.length > 0,
-    date: shownChanged ? now.date : previous.date,
-    time: shownChanged ? now.time : previous.time,
+    date: now.date,
+    time: now.time,
     unit: "per 10 gm",
     items,
-    state,
   };
   if (DRY) return console.log("Dry run: nothing saved.");
   writeFileSync(OUT_PATH, JSON.stringify(out, null, 2) + "\n");
