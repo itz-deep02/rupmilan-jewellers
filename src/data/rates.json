@@ -1,7 +1,7 @@
 {
   "available": true,
   "date": "28 Dec 2026",
-  "time": "7:45 PM",
+  "time": "8:45 PM",
   "unit": "per 10 gm",
   "items": [
     {
@@ -32,7 +32,7 @@
       "id": "silver",
       "label": "Silver Ornaments",
       "tag": "Base rate only · excl. GST",
-      "rate": 1550
+      "rate": 1500
     }
   ]
 }
