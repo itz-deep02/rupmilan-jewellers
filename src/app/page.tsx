@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/share-card/brand",
         width: 1200,
         height: 630,
         alt: "Rupmilan Jewellers - Exquisite Craftsmanship Since 1988",

@@ -6,14 +6,46 @@ import Footer from "@/components/layout/Footer";
 import MobileBottomNav from "@/components/layout/MobileBottomNav";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import RateBoard from "@/components/rates/RateBoard";
-import { ASK_RATE_URL, RATE_PAGE_PATH, rates } from "@/lib/rates";
+import { ASK_RATE_URL, RATE_PAGE_PATH, formatRupees, rates } from "@/lib/rates";
 
+
+const rateOf = (id: string) => {
+  const item = rates.items.find((entry) => entry.id === id);
+  return item ? formatRupees(item.rate) : null;
+};
+const shareTitle =
+  rates.available && rateOf("gold22k")
+    ? `Aaj ka Bhav, ${rates.date}: Gold 22K ${rateOf("gold22k")}`
+    : "Aaj ka Bhav: Gold & Silver Rate Today";
+const shareDescription = rates.available
+  ? `24K ${rateOf("gold24k")} · 20K ${rateOf("gold20k")} · 18K ${rateOf("gold18k")} · Silver ${rateOf("silver")} (per 10 gm). Tap for the latest rate from Rupmilan Jewellers, Champa.`
+  : "Tap for the latest gold and silver rate from Rupmilan Jewellers, Sarafa Bazar, Champa.";
+// The ?v= part changes with every rate update, so apps fetch the new picture.
+const shareImage = `${RATE_PAGE_PATH}/share-card?v=${encodeURIComponent(
+  `${rates.date}-${rates.time}`.replace(/[^0-9a-zA-Z]+/g, "")
+)}`;
 
 export const metadata: Metadata = {
   alternates: { canonical: RATE_PAGE_PATH },
   title: "Gold & Silver Rate Today in Champa | Rupmilan Jewellers",
   description:
     "Today's gold rate in Champa for 24K, 22K, 20K and 18K, and silver rate per 10 gm, from Rupmilan Jewellers, Sarafa Bazar.",
+  // What WhatsApp / Facebook show when this link is shared: today's rate itself.
+  openGraph: {
+    siteName: "Rupmilan Jewellers",
+    type: "website",
+    locale: "en_IN",
+    url: RATE_PAGE_PATH,
+    title: shareTitle,
+    description: shareDescription,
+    images: [{ url: shareImage, width: 1200, height: 630, alt: shareTitle }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: shareTitle,
+    description: shareDescription,
+    images: [shareImage],
+  },
 };
 
 export default function GoldRatePage() {

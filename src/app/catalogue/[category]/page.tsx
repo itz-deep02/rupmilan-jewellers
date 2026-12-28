@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
       description: copy.description,
       url: `/catalogue/${link.slug}`,
       // Photo shown when the link is shared on WhatsApp, Facebook etc.
-      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Gold necklaces and bangles at Rupmilan Jewellers" }],
+      images: [{ url: `/share-card/category/${link.slug}`, width: 1200, height: 630, alt: `${copy.heading.join(" ")} at Rupmilan Jewellers` }],
     },
   };
 }

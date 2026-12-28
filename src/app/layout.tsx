@@ -41,10 +41,10 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/share-card/brand",
         width: 1200,
         height: 630,
-        alt: "Rupmilan Jewellers - Exquisite Craftsmanship Since 1988",
+        alt: "Rupmilan Jewellers, Champa - BIS Hallmarked gold and silver jewellery since 1988",
       },
     ],
   },
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     title: "Rupmilan Jewellers",
     description:
       "Premium jewellery store in Champa, Chhattisgarh. BIS Hallmarked. Trusted since 1988.",
-    images: ["/og-image.jpg"],
+    images: ["/share-card/brand"],
   },
 };
 
