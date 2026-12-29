@@ -29,3 +29,6 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Light photo copies, rebuilt on every dev/build run
+public/opt/

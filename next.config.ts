@@ -1,10 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Photos are served straight from /public. Vercel's on-the-fly image resizing
-  // has a monthly limit on the free plan; when it ran out (29-Dec-2026) every
-  // product photo on the site went blank with a 402 error.
-  images: { unoptimized: true },
+// Photos come from light copies made at build time (public/opt), not from
+  // Vercel's on-the-fly resizing: that has a monthly limit on the free plan, and
+  // when it ran out (29-Dec-2026) every photo on the site went blank (402 error).
+  images: { loader: "custom", loaderFile: "./src/lib/image-loader.ts" },
   async redirects() {
     return [
       // Anyone opening the free Vercel address lands on the real domain
