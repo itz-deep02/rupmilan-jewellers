@@ -40,15 +40,23 @@ export async function productPhoto(
   if (!publicPath) return null;
   try {
     const cutout = TRANSPARENT.has(publicPath);
-    const buffer = await sharp(await file("public", publicPath))
-      .resize({
-        width,
-        height,
-        fit: cutout ? "contain" : "cover",
-        background: { r: 0, g: 0, b: 0, alpha: 0 },
-      })
-      .png()
-      .toBuffer();
+    const clear = { r: 0, g: 0, b: 0, alpha: 0 };
+    const original = await file("public", publicPath);
+    let buffer: Buffer;
+    if (cutout) {
+      // Cut-outs often have a lot of empty space around the piece. Trim it away
+      // (the photo file itself is not changed) so the jewellery fills the tile,
+      // then leave a small even margin.
+      const pad = Math.round(Math.min(width, height) * 0.07);
+      const trimmed = await sharp(original).trim().toBuffer();
+      buffer = await sharp(trimmed)
+        .resize({ width: width - pad * 2, height: height - pad * 2, fit: "contain", background: clear })
+        .extend({ top: pad, bottom: pad, left: pad, right: pad, background: clear })
+        .png()
+        .toBuffer();
+    } else {
+      buffer = await sharp(original).resize({ width, height, fit: "cover" }).png().toBuffer();
+    }
     return { src: `data:image/png;base64,${buffer.toString("base64")}`, cutout };
   } catch {
     return null;
