@@ -2906,6 +2906,40 @@
     "badge": "Trending"
   },
   {
+    "id": "product-101",
+    "name": "Padma Meenakari Long Haar",
+    "category": "Necklace",
+    "tagNumber": "#LH2",
+    "image": "/images/products/necklaces/necklace-101.jpg",
+    "badge": "New",
+    "collection": "festive",
+    "slug": "padma-meenakari-long-haar",
+    "metalType": "gold",
+    "carat": "22K",
+    "weight": "35.730g",
+    "occasion": [
+      "festive",
+      "gifting"
+    ],
+    "gender": "women",
+    "jewelleryType": "necklace",
+    "subcategory": "Long Haar",
+    "description": "An artistic long haar adorned with lotus-inspired motifs and subtle meenakari detailing. The intricate pendant design paired with textured beads creates a graceful blend of tradition and elegance.",
+    "images": [
+      "/images/products/necklaces/necklace-101.jpg",
+      "/images/products/necklaces/necklace-101-2.jpg",
+      "/images/products/necklaces/necklace-101-3.jpg"
+    ],
+    "sortOrder": 101,
+    "dateAdded": "2026-04-13",
+    "tags": [
+      "meenakari",
+      "lotus",
+      "festive",
+      "long-haar"
+    ]
+  },
+  {
     "id": "product-102",
     "name": "Surya Veer Heritage Long Haar",
     "category": "Necklace",
