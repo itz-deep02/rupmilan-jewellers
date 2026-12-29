@@ -2904,5 +2904,40 @@
       "elegant"
     ],
     "badge": "Trending"
+  },
+  {
+    "id": "product-104",
+    "name": "Mayur Surya Antique Long Haar",
+    "category": "Necklace",
+    "tagNumber": "#LH45",
+    "image": "/images/products/necklaces/necklace-104.jpg",
+    "badge": "New",
+    "collection": "heritage",
+    "slug": "mayur-surya-antique-long-haar",
+    "metalType": "gold",
+    "carat": "22K",
+    "weight": "15.180g",
+    "occasion": [
+      "festive",
+      "daily-wear"
+    ],
+    "gender": "women",
+    "jewelleryType": "necklace",
+    "subcategory": "Long Haar",
+    "description": "An elegant long haar featuring a peacock-inspired top with a radiant sun motif pendant. The intricate detailing and antique finish make it perfect for both festive occasions and graceful everyday styling.",
+    "images": [
+      "/images/products/necklaces/necklace-104.jpg",
+      "/images/products/necklaces/necklace-104-2.jpg",
+      "/images/products/necklaces/necklace-104-3.jpg"
+    ],
+    "sortOrder": 104,
+    "dateAdded": "2026-04-13",
+    "tags": [
+      "peacock",
+      "antique",
+      "lightweight",
+      "long-haar",
+      "festive"
+    ]
   }
 ]
