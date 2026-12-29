@@ -2906,6 +2906,40 @@
     "badge": "Trending"
   },
   {
+    "id": "product-102",
+    "name": "Surya Veer Heritage Long Haar",
+    "category": "Necklace",
+    "tagNumber": "#LH53",
+    "image": "/images/products/necklaces/necklace-102.jpg",
+    "badge": "Bestseller",
+    "collection": "heritage",
+    "slug": "surya-veer-heritage-long-haar",
+    "metalType": "gold",
+    "carat": "22K",
+    "weight": "22.820g",
+    "occasion": [
+      "wedding",
+      "festive"
+    ],
+    "gender": "women",
+    "jewelleryType": "necklace",
+    "subcategory": "Long Haar",
+    "description": "A bold heritage long haar featuring a radiant sun-inspired pendant with intricate carvings and layered detailing. The statement design with delicate hanging elements adds grandeur to traditional looks.",
+    "images": [
+      "/images/products/necklaces/necklace-102.jpg",
+      "/images/products/necklaces/necklace-102-2.jpg",
+      "/images/products/necklaces/necklace-102-3.jpg"
+    ],
+    "sortOrder": 102,
+    "dateAdded": "2026-04-13",
+    "tags": [
+      "sun",
+      "heritage",
+      "statement",
+      "long-haar"
+    ]
+  },
+  {
     "id": "product-103",
     "name": "Chandrika Rajwadi Long Haar",
     "category": "Necklace",
