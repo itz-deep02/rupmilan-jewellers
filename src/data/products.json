@@ -2906,6 +2906,40 @@
     "badge": "Trending"
   },
   {
+    "id": "product-103",
+    "name": "Chandrika Rajwadi Long Haar",
+    "category": "Necklace",
+    "tagNumber": "#LH37",
+    "image": "/images/products/necklaces/necklace-103.jpg",
+    "badge": "Trending",
+    "collection": "bridal",
+    "slug": "chandrika-rajwadi-long-haar",
+    "metalType": "gold",
+    "carat": "22K",
+    "weight": "41.740g",
+    "occasion": [
+      "wedding",
+      "festive"
+    ],
+    "gender": "women",
+    "jewelleryType": "necklace",
+    "subcategory": "Long Haar",
+    "description": "A grand bridal long haar featuring intricate crescent motifs with detailed filigree work and layered craftsmanship. The bold pendant design with hanging elements adds royal elegance to traditional attire.",
+    "images": [
+      "/images/products/necklaces/necklace-103.jpg",
+      "/images/products/necklaces/necklace-103-2.jpg",
+      "/images/products/necklaces/necklace-103-3.jpg"
+    ],
+    "sortOrder": 103,
+    "dateAdded": "2026-04-13",
+    "tags": [
+      "bridal",
+      "rajwadi",
+      "statement",
+      "long-haar"
+    ]
+  },
+  {
     "id": "product-104",
     "name": "Mayur Surya Antique Long Haar",
     "category": "Necklace",
