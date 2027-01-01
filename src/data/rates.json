@@ -1,32 +1,32 @@
 {
   "available": true,
   "date": "1 Jan 2027",
-  "time": "12:45 PM",
+  "time": "1:45 PM",
   "unit": "per 10 gm",
   "items": [
     {
       "id": "gold24k",
       "label": "Gold 24K",
       "tag": "Coins only · incl. GST",
-      "rate": 129600
+      "rate": 129700
     },
     {
       "id": "gold22k",
       "label": "Gold 22K",
       "tag": "excl. GST",
-      "rate": 114800
+      "rate": 114900
     },
     {
       "id": "gold20k",
       "label": "Gold 20K",
       "tag": "excl. GST",
-      "rate": 104800
+      "rate": 104900
     },
     {
       "id": "gold18k",
       "label": "Gold 18K",
       "tag": "excl. GST",
-      "rate": 96100
+      "rate": 96200
     },
     {
       "id": "silver",
