@@ -1,7 +1,7 @@
 {
   "available": true,
   "date": "2 Jan 2027",
-  "time": "10:45 AM",
+  "time": "11:45 AM",
   "unit": "per 10 gm",
   "items": [
     {
@@ -27,6 +27,12 @@
       "label": "Gold 18K",
       "tag": "excl. GST",
       "rate": 96600
+    },
+    {
+      "id": "silver",
+      "label": "Silver Ornaments",
+      "tag": "Base rate only · excl. GST",
+      "rate": 1550
     }
   ]
 }
